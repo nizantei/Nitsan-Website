@@ -1,253 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nitsan - Digital Craftsman. Building stuff on the internet.">
-    <meta name="author" content="Nitsan">
-    <title>Nitsan - Digital Craftsman</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nitsan — full-stack and systems developer. Seven selected projects.">
+<meta name="author" content="Nitsan">
+<title>Nitsan — Developer</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/animations.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
-    <!-- Floating particles background -->
-    <div class="particles" id="particles"></div>
 
-    <!-- Custom cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+<div class="spectrum" aria-hidden="true">
+  <i style="--c:#b4690e"></i><i style="--c:#6b4bd6"></i><i style="--c:#b5401f"></i><i style="--c:#1f7a4d"></i><i style="--c:#3a5bbf"></i><i style="--c:#c0397a"></i><i style="--c:#0f7c86"></i>
+</div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="glitch-wrapper">
-                <h1 class="hero-title glitch" data-text="Digital Craftsman">Digital Craftsman</h1>
-            </div>
-            <p class="hero-subtitle">
-                <span class="typing-text">Nitsan // Crafting digital experiences</span>
-            </p>
-            <div class="hero-meta">
-                <span class="meta-tag">&lt;/&gt;</span>
-            </div>
+<main>
+
+  <header class="head">
+    <h1>Nitsan</h1>
+    <p class="head__line">Full-stack &amp; systems developer.</p>
+    <p class="head__meta">
+      <a href="mailto:nizantei@gmail.com">nizantei@gmail.com</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/nizantei">github.com/nizantei</a>
+    </p>
+  </header>
+
+  <section class="intro">
+    <p>
+      Seven selected projects below. Backend, frontend, mobile and desktop — an AI productivity
+      platform, a Rust desktop application, a shipped mobile product, and an accountability
+      platform running live cohorts.
+    </p>
+    <p class="intro__stats">
+      <span>7 projects</span><span>~5,100 commits</span><span>TypeScript · Rust · SQL</span><span>web · iOS · Android · desktop</span>
+    </p>
+  </section>
+
+  <section class="list">
+    <div class="list__bar">
+      <h2>Projects</h2>
+      <button type="button" id="toggleAll" class="toggleall" aria-expanded="false">Expand all</button>
+    </div>
+
+    <!-- 01 -->
+    <details class="p" style="--a:#b4690e; --ad:#f0ac55">
+      <summary>
+        <span class="p__n">01</span>
+        <span class="p__head">
+          <span class="p__name">Rite Quest</span>
+          <span class="p__desc">A daily accountability platform — one task a day, squads, AI proof review, bots on four channels.</span>
+        </span>
+        <span class="p__tag">3,309 commits</span>
+      </summary>
+      <div class="p__body">
+        <p class="note">I am one of the two main developers, and a principal author of many of the systems below.</p>
+
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Prisma</li><li>MySQL</li>
+            <li>Anthropic Claude</li><li>OpenAI</li><li>node-cron</li><li>PM2 / Ubuntu</li>
+            <li>Cloudflare</li><li>F5 WAF</li>
+          </ul>
         </div>
-        <div class="scroll-hint">↓</div>
-    </section>
-
-    <!-- Interactive Bento Grid -->
-    <section class="bento-section">
-        <div class="container-fluid">
-            <div class="bento-grid">
-                <!-- Big code block -->
-                <div class="bento-item big code-block animate-on-scroll">
-                    <div class="window-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                        <span class="window-title">craft.js</span>
-                    </div>
-                    <pre><code><span class="keyword">const</span> <span class="var">magic</span> = <span class="keyword">await</span> <span class="func">build</span>({
-  <span class="prop">design</span>: <span class="string">'stunning'</span>,
-  <span class="prop">code</span>: <span class="string">'clean'</span>,
-  <span class="prop">coffee</span>: <span class="number">∞</span>
-});</code></pre>
-                </div>
-
-                <!-- Stats card -->
-                <div class="bento-item medium stats-card animate-on-scroll" data-delay="100">
-                    <div class="stat-number" data-target="99">0</div>
-                    <div class="stat-label">Problems solved<br>(and 3 created)</div>
-                </div>
-
-                <!-- Interactive blob -->
-                <div class="bento-item small blob-container animate-on-scroll" data-delay="200">
-                    <div class="blob" id="interactiveBlob">
-                        <div class="blob-eye left"></div>
-                        <div class="blob-eye right"></div>
-                    </div>
-                    <p class="blob-text">Interact with me</p>
-                </div>
-
-                <!-- Tool showcase -->
-                <div class="bento-item wide tool-showcase animate-on-scroll" data-delay="150">
-                    <div class="tool-icons">
-                        <div class="tool-icon">
-                            <span class="icon">⚛️</span>
-                            <span class="tool-name">React</span>
-                        </div>
-                        <div class="tool-icon">
-                            <span class="icon">🎨</span>
-                            <span class="tool-name">CSS</span>
-                        </div>
-                        <div class="tool-icon">
-                            <span class="icon">⚡</span>
-                            <span class="tool-name">JS</span>
-                        </div>
-                        <div class="tool-icon">
-                            <span class="icon">🎭</span>
-                            <span class="tool-name">UI/UX</span>
-                        </div>
-                        <div class="tool-icon">
-                            <span class="icon">🚀</span>
-                            <span class="tool-name">Deploy</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive gradient -->
-                <div class="bento-item tall gradient-card animate-on-scroll" data-delay="250">
-                    <div class="gradient-inner">
-                        <p class="gradient-text">Touch me</p>
-                    </div>
-                </div>
-
-                <!-- Fun fact -->
-                <div class="bento-item medium fun-fact animate-on-scroll" data-delay="180">
-                    <span class="quote-mark">"</span>
-                    <p>Design is not just what it looks like. Design is how it works.</p>
-                </div>
-            </div>
+        <div class="row">
+          <span class="row__k">Status</span>
+          <span class="row__v">Live at rite.quest</span>
         </div>
-    </section>
 
-    <!-- Carousel Section -->
-    <section class="carousel-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="meta-title">What I Bring</h2>
-                <p class="meta-subtitle">Skills that deliver results</p>
-            </div>
+        <ul class="sys">
+          <li><b>Domain model.</b> 33 Prisma models — Client → Project → Cohort → Group → Squad → Participant, crossed with Challenge → Stage → Task.</li>
+          <li><b>Task-selection engine.</b> Eight choice modes: fixed, random-from-pool, curated, individual 1-of-2 and 1-of-3, squad/group/cohort majority vote, buddy-assigned, facilitator-assigned — each with its own participant surface.</li>
+          <li><b>Vote resolution.</b> Polls open inside an hourly tick and resolve on a strict majority of the scope population, not of turnout.</li>
+          <li><b>Scoring engine.</b> 80–120 points with decay, streak multipliers, position bonuses, a last-place penalty, paid postponements and a two-day catch-up window.</li>
+          <li><b>Delivery and review.</b> WhatsApp, Telegram, email and web push, plus an AI reviewer that decides whether submitted proof counts.</li>
+        </ul>
+      </div>
+    </details>
 
-            <div class="carousel-wrapper">
-                <div class="carousel" id="carousel">
-                    <div class="carousel-track">
-                        <div class="carousel-item">
-                            <div class="project-card">
-                                <div class="project-icon">🎯</div>
-                                <h3>Pixel Perfect</h3>
-                                <p>Because 1px matters</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="project-card">
-                                <div class="project-icon">⚡</div>
-                                <h3>Lightning Fast</h3>
-                                <p>Load time? What load time?</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="project-card">
-                                <div class="project-icon">🎨</div>
-                                <h3>Design++</h3>
-                                <p>Beauty meets function</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="project-card">
-                                <div class="project-icon">🔧</div>
-                                <h3>Clean Code</h3>
-                                <p>Future-me will thank me</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="project-card">
-                                <div class="project-icon">📱</div>
-                                <h3>Responsive AF</h3>
-                                <p>Works everywhere. Trust me.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-controls">
-                    <button class="carousel-btn prev" id="prevBtn">←</button>
-                    <button class="carousel-btn next" id="nextBtn">→</button>
-                </div>
-                <div class="carousel-dots" id="carouselDots"></div>
-            </div>
+    <!-- 02 -->
+    <details class="p" style="--a:#6b4bd6; --ad:#a893f5">
+      <summary>
+        <span class="p__n">02</span>
+        <span class="p__head">
+          <span class="p__name">MINC Platform</span>
+          <span class="p__desc">An AI productivity platform: five independent apps sharing one PostgreSQL database.</span>
+        </span>
+        <span class="p__tag">1,165 commits</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>TypeScript</li><li>Express</li><li>React</li><li>Vite</li><li>Zustand</li>
+            <li>React Query</li><li>Expo</li><li>React Flow</li><li>PostgreSQL</li><li>Vercel</li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Marquee Section -->
-    <section class="marquee-section">
-        <div class="marquee">
-            <div class="marquee-content">
-                <span>HTML</span>
-                <span>•</span>
-                <span>CSS</span>
-                <span>•</span>
-                <span>JavaScript</span>
-                <span>•</span>
-                <span>React</span>
-                <span>•</span>
-                <span>TypeScript</span>
-                <span>•</span>
-                <span>Node.js</span>
-                <span>•</span>
-                <span>Git</span>
-                <span>•</span>
-                <span>Figma</span>
-                <span>•</span>
-                <span>Coffee</span>
-                <span>•</span>
-            </div>
-            <div class="marquee-content" aria-hidden="true">
-                <span>HTML</span>
-                <span>•</span>
-                <span>CSS</span>
-                <span>•</span>
-                <span>JavaScript</span>
-                <span>•</span>
-                <span>React</span>
-                <span>•</span>
-                <span>TypeScript</span>
-                <span>•</span>
-                <span>Node.js</span>
-                <span>•</span>
-                <span>Git</span>
-                <span>•</span>
-                <span>Figma</span>
-                <span>•</span>
-                <span>Coffee</span>
-                <span>•</span>
-            </div>
+        <div class="row">
+          <span class="row__k">Size</span>
+          <span class="row__v">882 .ts · 370 .tsx · 150 .sql</span>
         </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section class="contact-section">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-badge">Available for work</div>
-                <h2 class="contact-title">Let's build something</h2>
-                <p class="contact-text">Got a project? Let's chat.</p>
-                <a href="mailto:nizantei@gmail.co" class="contact-button">
-                    <span class="button-text">nizantei@gmail.co</span>
-                    <span class="button-icon">→</span>
-                </a>
-                <div class="contact-meta">
-                    <span>&lt;/div&gt;</span>
-                </div>
-            </div>
+        <ul class="sys">
+          <li><b>Backend.</b> Shared Express API, SQL migrations tracked in a migrations table, agent definitions authored as YAML prompts.</li>
+          <li><b>Studio.</b> A visual AI agent builder on React Flow.</li>
+          <li><b>Clients.</b> Native iOS/Android through Expo Router, plus a Vite + React web client, an admin dashboard and an analytics dashboard.</li>
+          <li><b>Shared contracts.</b> One pure-TypeScript package of wire shapes, kept byte-identical across mobile and desktop so the clients can't drift.</li>
+          <li><b>Engineering.</b> GitHub Actions CI, Husky pre-commit hooks, a test dashboard, a security work log and a written security architecture.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 03 -->
+    <details class="p" style="--a:#b5401f; --ad:#f08a63">
+      <summary>
+        <span class="p__n">03</span>
+        <span class="p__head">
+          <span class="p__name">Dominic</span>
+          <span class="p__desc">A Rust desktop app replacing online tools — local GPU dictation, batch PDF ops, disk scanning.</span>
+        </span>
+        <span class="p__tag">336 commits</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>Rust</li><li>Tauri 2</li><li>React</li><li>TypeScript</li><li>Vite</li>
+            <li>three.js</li><li>whisper.cpp</li><li>CUDA</li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>© 2024 Nitsan • Digital Craftsman • Built with care</p>
+        <div class="row">
+          <span class="row__k">Tests</span>
+          <span class="row__v">~425 runnable</span>
         </div>
-    </footer>
 
-    <!-- JavaScript -->
-    <script src="js/main.js"></script>
-    <script src="js/animations.js"></script>
-    <script src="js/carousel.js"></script>
-    <script src="js/particles.js"></script>
+        <ul class="sys">
+          <li><b>VoiceTool.</b> Hold Ctrl+Space anywhere in Windows, speak, release — local Whisper on GPU transcribes and pastes at the cursor, behind an always-on-top waveform overlay.</li>
+          <li><b>Converter.</b> Offline batch PDF operations — merge, split, rotate, watermark, compress, protect, PDF↔image, text extraction — plus image conversion.</li>
+          <li><b>DiskTool.</b> Disk-space manager with a parallel filesystem walk and a near-instant elevated NTFS MFT fast scan, shown as a linked treemap / sunburst / folder view.</li>
+          <li><b>Crate layout.</b> Converter, scanner and reclaim logic split into standalone workspace crates so their tests link no Tauri and no CUDA — and therefore actually run.</li>
+          <li><b>Elevated sidecar.</b> A privileged process returns an entire scan tree to the app over bincode.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 04 -->
+    <details class="p" style="--a:#1f7a4d; --ad:#5fc98d">
+      <summary>
+        <span class="p__n">04</span>
+        <span class="p__head">
+          <span class="p__name">CORSS</span>
+          <span class="p__desc">A shipped iOS and Android app for runners and cyclists, with three AI touchpoints a day.</span>
+        </span>
+        <span class="p__tag">shipped</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>React Native</li><li>Expo</li><li>Node.js</li><li>Express</li>
+            <li>TypeScript</li><li>Prisma</li><li>Supabase</li><li>Vite</li>
+          </ul>
+        </div>
+        <div class="row">
+          <span class="row__k">Status</span>
+          <span class="row__v">Signed APK + AAB, store assets · 50 commits</span>
+        </div>
+
+        <ul class="sys">
+          <li><b>Three independent apps.</b> Backend, mobile frontend and admin deploy separately and talk only over a versioned /api/v1/ REST surface.</li>
+          <li><b>One type owner.</b> A sync step copies a single shared.types.ts from backend into both clients.</li>
+          <li><b>Row-level security.</b> Postgres is exposed through PostgREST, so every new table ships RLS and a REVOKE in the same migration that creates it — a rule adopted after four tables were found anon-writable for months.</li>
+          <li><b>Integrations.</b> Strava, Google OAuth, analytics, and a written handover playbook.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 05 -->
+    <details class="p" style="--a:#3a5bbf; --ad:#8aa6f0">
+      <summary>
+        <span class="p__n">05</span>
+        <span class="p__head">
+          <span class="p__name">AI Ghost Team</span>
+          <span class="p__desc">A control plane for a team of AI agents where the git repository itself is the system.</span>
+        </span>
+        <span class="p__tag">132 commits</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>Next.js</li><li>TypeScript</li><li>YAML</li><li>Markdown</li><li>git as datastore</li>
+          </ul>
+        </div>
+
+        <ul class="sys">
+          <li><b>Engine / agent separation.</b> One file maps accounts to agents, so any account can drive any agent, one account can drive several, and the mapping can change daily without an agent noticing.</li>
+          <li><b>Connector slots.</b> Products, repos and workspaces enter through per-agent config. Slots hold names and ids only — never credentials.</li>
+          <li><b>Queue and runs as git.</b> The coordinator summons an agent by committing a task file; every pass that does work commits a run report. That commit stream is the team's status.</li>
+          <li><b>Invariants.</b> Secrets never enter the repo. Agents propose, humans approve — pull requests are opened, never merged.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 06 -->
+    <details class="p" style="--a:#c0397a; --ad:#f28ab8">
+      <summary>
+        <span class="p__n">06</span>
+        <span class="p__head">
+          <span class="p__name">Sensei AI</span>
+          <span class="p__desc">A Japanese-learning app with spaced repetition and AI stories, synced across web and mobile.</span>
+        </span>
+        <span class="p__tag">105 commits</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>Turborepo</li><li>pnpm</li><li>Next.js 15</li><li>Expo SDK 55</li>
+            <li>Supabase</li><li>Edge Functions</li><li>Zod</li><li>Gemini</li>
+          </ul>
+        </div>
+
+        <ul class="sys">
+          <li><b>SRS engine.</b> A pure SM-2 scheduler in its own package, isolated from any UI.</li>
+          <li><b>Gemini proxy.</b> An Edge Function for story generation and translation, with a model fallback chain.</li>
+          <li><b>Enforced parity.</b> Any feature on one frontend must be mirrored on the other, with shared packages the default home for new helpers.</li>
+          <li><b>Import pipeline.</b> CSV curriculum upserts to Supabase with an added/updated/removed report, under a strict rule never to auto-delete a learner's progress.</li>
+          <li><b>Production bug work.</b> supabase-js getSession() could hang 20+ seconds during a background token refresh; fixed by subscribing to onAuthStateChange only, with an in-flight guard and a 15-second UI safety timer.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 07 -->
+    <details class="p" style="--a:#0f7c86; --ad:#4fc3cd">
+      <summary>
+        <span class="p__n">07</span>
+        <span class="p__head">
+          <span class="p__name">Dev Master</span>
+          <span class="p__desc">An Electron dashboard that tracks every project on the machine, with embedded terminals.</span>
+        </span>
+        <span class="p__tag">desktop</span>
+      </summary>
+      <div class="p__body">
+        <div class="row">
+          <span class="row__k">Stack</span>
+          <ul class="chips">
+            <li>Next.js 15</li><li>React 19</li><li>Electron</li><li>Prisma</li>
+            <li>node-pty</li><li>xterm.js</li><li>Zustand</li><li>Claude Agent SDK</li>
+          </ul>
+        </div>
+
+        <ul class="sys">
+          <li><b>Project contract.</b> Project scanning plus a per-project devmaster.json describing roadmap, milestones and task state.</li>
+          <li><b>Embedded terminals.</b> Real shells inside the app through node-pty and xterm.js.</li>
+          <li><b>Agent integration.</b> Wired to the Claude Agent SDK, with drag-and-drop task boards and packaging via electron-builder.</li>
+        </ul>
+      </div>
+    </details>
+
+  </section>
+
+  <section class="also">
+    <h2>Also</h2>
+    <p>
+      A browser-based live video mixer, a local video editor with a Python transcription pipeline,
+      a floor-management board running daily in a Japanese clinic, a festival site taking payments
+      through Stripe, and a 100-shader Unity library. Happy to go into any of them.
+    </p>
+  </section>
+
+  <footer class="foot">
+    <p>Nitsan · <a href="mailto:nizantei@gmail.com">nizantei@gmail.com</a></p>
+  </footer>
+
+</main>
+
+<script src="js/portfolio.js"></script>
 </body>
 </html>
