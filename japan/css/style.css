@@ -1,0 +1,234 @@
+/* ============================================================
+   ニッサン｜日本とイスラエルをつなぐ貿易エージェント
+   明朝の見出し + ゴシックの本文。藍色をひとつだけ。
+   Japanese system font stacks — no webfont, nothing loaded
+   from outside this domain.
+   ============================================================ */
+
+:root {
+  --paper:   #fbf9f5;   /* 生成り */
+  --tint:    #f5f2eb;
+  --ink:     #1f1e1c;
+  --sub:     #55524c;
+  --faint:   #8d8980;
+  --line:    #e2ddd3;
+  --ai:      #1e3a5f;   /* 藍 */
+  --ai-soft: #41618c;
+
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho,
+            "Noto Serif JP", "Shippori Mincho", serif;
+  --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+            YuGothic, "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  --latin:  ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14151a;
+    --tint:  #1a1b21;
+    --ink:   #e9e7e1;
+    --sub:   #aaa69f;
+    --faint: #777369;
+    --line:  #2b2c33;
+    --ai:    #8fb3df;
+    --ai-soft: #a8c4e8;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--gothic);
+  font-size: 16px;
+  line-height: 2;                 /* 和文はゆったりと */
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-align: left;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.6; }
+p  { margin: 0; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+li { list-style: none; }
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 6vw, 2.5rem);
+}
+
+/* 上部の藍のライン */
+.topline {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ai) 0%, var(--ai-soft) 55%, var(--ai) 100%);
+}
+
+/* ---------- 冒頭 ---------- */
+.hero {
+  padding-block: clamp(3.5rem, 11vw, 7rem) clamp(3rem, 8vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+.hero__sub {
+  font-family: var(--gothic);
+  font-size: 0.82rem; letter-spacing: 0.3em;
+  color: var(--ai); margin-bottom: 1.5rem;
+}
+.hero__name {
+  font-family: var(--mincho);
+  font-size: clamp(2.4rem, 8vw, 3.9rem);
+  letter-spacing: 0.1em;
+  font-feature-settings: "palt" 1;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1.1rem;
+}
+.hero__latin {
+  font-family: var(--latin);
+  font-size: 0.9rem; font-weight: 400;
+  letter-spacing: 0.22em; color: var(--faint);
+}
+.hero__role {
+  margin-top: 0.9rem;
+  font-size: 0.95rem; letter-spacing: 0.16em; color: var(--sub);
+}
+.hero__lead {
+  margin-top: 2.4rem;
+  font-family: var(--mincho);
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 2.1;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+/* ---------- 節 ---------- */
+.sec { padding-block: clamp(3.2rem, 8vw, 5rem); }
+.sec--tint { background: var(--tint); }
+
+.sec__h {
+  display: flex; align-items: baseline; gap: 1rem;
+  margin-bottom: 2.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.sec__ja {
+  font-family: var(--mincho);
+  font-size: 1.4rem; letter-spacing: 0.14em;
+  font-feature-settings: "palt" 1;
+}
+.sec__en {
+  font-family: var(--latin);
+  font-size: 0.66rem; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--faint);
+}
+
+/* ---------- 本文 ---------- */
+.prose p + p { margin-top: 1.5rem; }
+.prose p { color: var(--sub); }
+.prose p:first-child { color: var(--ink); }
+
+/* ---------- 事業内容 ---------- */
+.cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card {
+  background: var(--tint);
+  padding: clamp(1.5rem, 4vw, 2.1rem);
+  position: relative;
+  transition: background 0.3s var(--ease);
+}
+.card:hover { background: var(--paper); }
+.card__n {
+  font-family: var(--latin);
+  font-size: 0.68rem; letter-spacing: 0.2em; color: var(--ai);
+}
+.card__h {
+  font-family: var(--mincho);
+  font-size: 1.18rem; letter-spacing: 0.08em;
+  margin: 0.5rem 0 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.card p { color: var(--sub); font-size: 0.95rem; }
+
+/* ---------- 仕事の進め方 ---------- */
+.values { display: grid; gap: 2rem; }
+.value { padding-left: 1.3rem; border-left: 2px solid var(--ai); }
+.value dt {
+  font-family: var(--mincho);
+  font-size: 1.1rem; letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.value dd { color: var(--sub); font-size: 0.95rem; }
+
+/* ---------- プロフィール ---------- */
+.facts { border-top: 1px solid var(--line); }
+.facts > div {
+  display: grid; gap: 0.1rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 620px) { .facts > div { grid-template-columns: 8.5rem minmax(0, 1fr); } }
+.facts dt {
+  font-size: 0.85rem; letter-spacing: 0.12em; color: var(--faint);
+}
+.facts dd { color: var(--sub); font-size: 0.95rem; }
+
+/* ---------- お問い合わせ ---------- */
+.contact { border-top: 1px solid var(--line); }
+.contact__lead { color: var(--sub); max-width: 38rem; }
+
+.contact__list {
+  display: grid; gap: 1px;
+  margin-top: 2.2rem;
+  background: var(--line); border: 1px solid var(--line);
+}
+.contact__list li {
+  background: var(--paper);
+  display: grid; gap: 0.15rem 1.5rem;
+  padding: 1.1rem clamp(1rem, 3vw, 1.5rem);
+  transition: background 0.25s var(--ease);
+}
+@media (min-width: 620px) {
+  .contact__list li { grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; }
+}
+.contact__list li:hover { background: var(--tint); }
+.contact__k { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--faint); }
+.contact__v {
+  font-family: var(--latin);
+  font-size: 1.05rem; letter-spacing: 0.04em;
+  color: var(--ai);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease);
+  justify-self: start;
+}
+.contact__v:hover { border-color: currentColor; }
+
+.contact__close {
+  margin-top: 2.2rem;
+  font-family: var(--mincho);
+  font-size: 1.05rem; letter-spacing: 0.1em; color: var(--ink);
+}
+
+/* ---------- 脚部 ---------- */
+.foot {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  background: var(--tint);
+}
+.foot p { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--faint); }
+
+/* ---------- 印刷 ---------- */
+@media print {
+  :root { --paper:#fff; --tint:#fff; --ink:#000; --sub:#333; --faint:#666; --line:#ccc; --ai:#1e3a5f; }
+  .topline { display: none; }
+  .sec { padding-block: 1.5rem; break-inside: avoid; }
+}

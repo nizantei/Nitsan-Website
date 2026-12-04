@@ -1,86 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Japan · Israel</title>
-<style>
-  :root {
-    --paper: #faf8f5;
-    --ink:   #1a1a19;
-    --muted: #6b6762;
-    --line:  #e2ded7;
-    --seal:  #b03a2e;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper:#14141a; --ink:#e9e7e2; --muted:#9b978f; --line:#2b2b32; --seal:#e0695c; }
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    padding: 2rem 1.25rem;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  /* Japanese text gets a JA-capable stack rather than a bundled webfont */
-  :lang(ja) {
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
-                 "Noto Sans JP", Meiryo, system-ui, sans-serif;
-    line-height: 1.9;
-  }
-
-  .card { width: 100%; max-width: 30rem; text-align: center; }
-
-  .mark {
-    width: 34px; height: 34px; margin: 0 auto 1.75rem;
-    border: 1.5px solid var(--seal); border-radius: 50%;
-    display: grid; place-items: center;
-  }
-  .mark span { width: 9px; height: 9px; border-radius: 50%; background: var(--seal); }
-
-  h1 {
-    margin: 0;
-    font-size: 1.05rem; font-weight: 600;
-    letter-spacing: 0.22em; text-transform: uppercase;
-  }
-  .rule { width: 36px; height: 1px; background: var(--line); margin: 1.5rem auto; }
-
-  p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-  p + p { margin-top: 0.4rem; }
-
-  .contact {
-    margin-top: 2.25rem; padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.88rem;
-  }
-  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line); }
-  a:hover { text-decoration-color: currentColor; }
-</style>
+<meta name="description" content="日本とイスラエルをつなぐ独立貿易エージェント、ニッサンです。日本の製品をイスラエル市場へご紹介し、イスラエル企業の日本での窓口をお引き受けしています。">
+<meta name="author" content="ニッサン / Nissan">
+<meta name="theme-color" content="#fbf9f5">
+<title>ニッサン｜日本とイスラエルをつなぐ貿易エージェント</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
 </head>
+<!--
+  Note on the markup below: Japanese paragraphs are written on a single
+  source line on purpose. A newline inside a run of Japanese text renders
+  as a visible space, which breaks the typography.
+-->
 <body>
 
-  <main class="card">
-    <div class="mark" aria-hidden="true"><span></span></div>
+<div class="topline" aria-hidden="true"></div>
 
-    <h1>Japan&nbsp;·&nbsp;Israel</h1>
+<header class="hero">
+  <div class="wrap">
+    <p class="hero__sub">日本とイスラエルをつなぐ</p>
+    <h1 class="hero__name">ニッサン<span class="hero__latin">Nissan</span></h1>
+    <p class="hero__role">独立貿易エージェント</p>
+    <p class="hero__lead">日本の製品をイスラエルへ。<br>イスラエルの企業を日本へ。<br>両国の間に立ち、お取引のきっかけをおつくりしています。</p>
+  </div>
+</header>
 
-    <div class="rule"></div>
+<main>
 
-    <p>Site in preparation.</p>
-    <p lang="ja">準備中です。</p>
+  <!-- はじめに -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <h2 class="sec__h"><span class="sec__ja">はじめに</span><span class="sec__en">Introduction</span></h2>
 
-    <p class="contact">
-      <a href="mailto:nizantei@gmail.com">nizantei@gmail.com</a>
-    </p>
-  </main>
+      <div class="prose">
+        <p>はじめまして。ニッサンと申します。イスラエル出身で、2025年から東京に住んでいます。日本とイスラエルの間に立ち、両国のビジネスをつなぐ仕事をしています。</p>
+        <p>正直に申し上げますと、独立したエージェントとしては、まだ歩み始めたばかりです。長い実績をお見せできるわけではありませんし、大きなことを申し上げるつもりもありません。</p>
+        <p>その代わりに、お引き受けした一社一社と誠実に向き合うこと、わからないことはわからないと正直にお伝えすること、そして長くお付き合いいただける関係を築くことを、何よりも大切にしています。</p>
+        <p>日本に暮らすなかで、丁寧な仕事の進め方や、信頼を少しずつ積み重ねていく姿勢に、多くのことを学びました。その姿勢を守りながら、両国の架け橋となれるよう努めてまいります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事業内容 -->
+  <section class="sec sec--tint" id="services">
+    <div class="wrap">
+      <h2 class="sec__h"><span class="sec__ja">事業内容</span><span class="sec__en">Services</span></h2>
+
+      <ol class="cards">
+        <li class="card">
+          <span class="card__n">01</span>
+          <h3 class="card__h">日本の製品をイスラエルへ</h3>
+          <p>日本の製品をイスラエル市場にご紹介します。現地で取り扱っていただける販売先や提携先を探し、商談の橋渡しをいたします。商材の分野は問いません。まずは一度ご相談いただければ、市場での可能性を率直にお伝えします。</p>
+        </li>
+
+        <li class="card">
+          <span class="card__n">02</span>
+          <h3 class="card__h">イスラエル企業の日本での窓口</h3>
+          <p>イスラエル企業の日本における代理として、国内企業へのご連絡、ご訪問、商談の調整、関係づくりを承ります。日本側の窓口が必要な場面で、現地に人がいる状態をおつくりします。</p>
+        </li>
+
+        <li class="card">
+          <span class="card__n">03</span>
+          <h3 class="card__h">言葉と商習慣の間に立つ</h3>
+          <p>日本語・英語・ヘブライ語で対応いたします。言語だけでなく、両国の商習慣や進め方の違いについてもご説明し、行き違いが起こらないよう間を取り持ちます。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 仕事の進め方 -->
+  <section class="sec" id="approach">
+    <div class="wrap">
+      <h2 class="sec__h"><span class="sec__ja">仕事の進め方</span><span class="sec__en">How I work</span></h2>
+
+      <dl class="values">
+        <div class="value">
+          <dt>率直にお伝えします</dt>
+          <dd>できること、できないこと、まだわからないことを、最初に正直に申し上げます。確かでないことをお約束することはいたしません。</dd>
+        </div>
+        <div class="value">
+          <dt>一社ずつ、丁寧に</dt>
+          <dd>多くの案件を同時に抱えることはいたしません。お引き受けした会社に、きちんと時間を使いたいと考えています。</dd>
+        </div>
+        <div class="value">
+          <dt>長いお付き合いを前提に</dt>
+          <dd>一度きりのお取引ではなく、何年も続く関係を築くことを目指しています。そのために、目先の利益よりも信頼を優先します。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section class="sec sec--tint" id="profile">
+    <div class="wrap">
+      <h2 class="sec__h"><span class="sec__ja">プロフィール</span><span class="sec__en">Profile</span></h2>
+
+      <dl class="facts">
+        <div><dt>お名前</dt><dd>ニッサン（Nissan）</dd></div>
+        <div><dt>出身</dt><dd>イスラエル</dd></div>
+        <div><dt>現在の拠点</dt><dd>東京（2025年〜）</dd></div>
+        <div><dt>今後の拠点</dt><dd>2027年末にイスラエルへ拠点を移し、引き続き日本とイスラエルをつなぐ仕事を続けてまいります。</dd></div>
+        <div><dt>言語</dt><dd>日本語・英語・ヘブライ語</dd></div>
+        <div><dt>経歴</dt><dd>イスラエルのテクノロジー企業の日本における代理を務めた経験があります。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <h2 class="sec__h"><span class="sec__ja">お問い合わせ</span><span class="sec__en">Contact</span></h2>
+
+      <p class="contact__lead">ご関心をお持ちいただけましたら、どうぞお気軽にご連絡ください。日本語・英語・ヘブライ語、いずれでも承ります。商談に至らない段階のご相談でも構いません。</p>
+
+      <ul class="contact__list">
+        <li>
+          <span class="contact__k">メール</span>
+          <a class="contact__v" href="mailto:nizantei@gmail.com">nizantei@gmail.com</a>
+        </li>
+        <li>
+          <span class="contact__k">電話（日本）</span>
+          <a class="contact__v" href="tel:+817091535856">+81 70-9153-5856</a>
+        </li>
+        <li>
+          <span class="contact__k">電話（イスラエル）</span>
+          <a class="contact__v" href="tel:+972548047695">+972 54-8047-695</a>
+        </li>
+      </ul>
+
+      <p class="contact__close">ご連絡をお待ちしております。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>ニッサン｜日本とイスラエルをつなぐ独立貿易エージェント</p>
+  </div>
+</footer>
 
 </body>
 </html>
