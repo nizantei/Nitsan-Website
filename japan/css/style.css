@@ -1,24 +1,30 @@
 /* ============================================================
    ニッサン｜日本とイスラエルをつなぐ貿易エージェント
+   Shared stylesheet for the Japanese (/) and English (/en/) pages.
+
    明朝の見出し + ゴシックの本文。藍色をひとつだけ。
-   Japanese system font stacks — no webfont, nothing loaded
-   from outside this domain.
+   Japanese and Latin system font stacks — no webfont, nothing
+   loaded from outside this domain.
    ============================================================ */
 
 :root {
   --paper:   #fbf9f5;   /* 生成り */
-  --tint:    #f5f2eb;
+  --tint:    #f4f1ea;
+  --raise:   #ffffff;
   --ink:     #1f1e1c;
   --sub:     #55524c;
   --faint:   #8d8980;
   --line:    #e2ddd3;
   --ai:      #1e3a5f;   /* 藍 */
   --ai-soft: #41618c;
+  --ai-wash: rgba(30, 58, 95, 0.06);
 
   --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho,
             "Noto Serif JP", "Shippori Mincho", serif;
   --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
             YuGothic, "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  --serif:  "Iowan Old Style", "Palatino Linotype", Palatino,
+            Georgia, "Times New Roman", serif;
   --latin:  ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -27,17 +33,21 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #14151a;
-    --tint:  #1a1b21;
+    --tint:  #191a20;
+    --raise: #1d1e25;
     --ink:   #e9e7e1;
     --sub:   #aaa69f;
-    --faint: #777369;
+    --faint: #7b776f;
     --line:  #2b2c33;
-    --ai:    #8fb3df;
+    --ai:      #8fb3df;
     --ai-soft: #a8c4e8;
+    --ai-wash: rgba(143, 179, 223, 0.08);
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -47,17 +57,22 @@ body {
   font-size: 16px;
   line-height: 2;                 /* 和文はゆったりと */
   letter-spacing: 0.04em;
-  font-feature-settings: "palt" 0;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
-  text-align: left;
+  overflow-x: hidden;
+}
+
+/* English page: latin stacks, tighter rhythm */
+body.en {
+  font-family: var(--latin);
+  line-height: 1.75;
+  letter-spacing: 0;
 }
 
 h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.6; }
 p  { margin: 0; }
 ul, ol, dl, dd { margin: 0; padding: 0; }
 li { list-style: none; }
-
 a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; }
@@ -71,20 +86,84 @@ a { color: inherit; }
 
 /* 上部の藍のライン */
 .topline {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
   height: 3px;
   background: linear-gradient(90deg, var(--ai) 0%, var(--ai-soft) 55%, var(--ai) 100%);
 }
 
-/* ---------- 冒頭 ---------- */
+/* ============================================================
+   ヘッダー（追従）
+   ============================================================ */
+.bar {
+  position: fixed; top: 3px; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem clamp(1.25rem, 6vw, 2.5rem);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border-bottom: 1px solid transparent;
+  transform: translateY(-120%);
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+.bar.is-on { transform: none; border-bottom-color: var(--line); }
+
+.bar__name {
+  font-family: var(--mincho);
+  font-size: 1rem; letter-spacing: 0.16em;
+  text-decoration: none;
+}
+body.en .bar__name { font-family: var(--serif); letter-spacing: 0.1em; }
+
+/* 言語切り替え */
+.lang {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  font-family: var(--latin);
+  font-size: 0.72rem; letter-spacing: 0.1em;
+}
+.lang a {
+  padding: 0.35rem 0.7rem;
+  text-decoration: none;
+  color: var(--faint);
+  background: var(--raise);
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+  white-space: nowrap;
+}
+.lang a + a { border-left: 1px solid var(--line); }
+.lang a:hover { color: var(--ink); }
+.lang a[aria-current="true"] { background: var(--ai); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .lang a[aria-current="true"] { color: #10121a; }
+}
+
+/* ============================================================
+   冒頭
+   ============================================================ */
 .hero {
-  padding-block: clamp(3.5rem, 11vw, 7rem) clamp(3rem, 8vw, 5rem);
+  position: relative;
+  padding-block: clamp(4rem, 12vw, 7.5rem) clamp(3rem, 8vw, 5rem);
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
+/* 藍のにじみ */
+.hero::before {
+  content: ''; position: absolute; z-index: 0;
+  top: -40%; right: -15%;
+  width: min(42rem, 90vw); aspect-ratio: 1;
+  background: radial-gradient(circle, var(--ai-wash) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; z-index: 1; }
+
 .hero__sub {
-  font-family: var(--gothic);
-  font-size: 0.82rem; letter-spacing: 0.3em;
-  color: var(--ai); margin-bottom: 1.5rem;
+  font-size: 0.8rem; letter-spacing: 0.3em;
+  color: var(--ai); margin-bottom: 1.4rem;
 }
+body.en .hero__sub { letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.72rem; }
+
 .hero__name {
   font-family: var(--mincho);
   font-size: clamp(2.4rem, 8vw, 3.9rem);
@@ -92,26 +171,66 @@ a { color: inherit; }
   font-feature-settings: "palt" 1;
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1.1rem;
 }
+body.en .hero__name { font-family: var(--serif); letter-spacing: 0.02em; }
+
 .hero__latin {
   font-family: var(--latin);
-  font-size: 0.9rem; font-weight: 400;
+  font-size: 0.88rem; font-weight: 400;
   letter-spacing: 0.22em; color: var(--faint);
 }
 .hero__role {
   margin-top: 0.9rem;
-  font-size: 0.95rem; letter-spacing: 0.16em; color: var(--sub);
+  font-size: 0.94rem; letter-spacing: 0.16em; color: var(--sub);
 }
 .hero__lead {
-  margin-top: 2.4rem;
+  margin-top: 2.2rem;
   font-family: var(--mincho);
   font-size: clamp(1.05rem, 2.6vw, 1.3rem);
   line-height: 2.1;
   letter-spacing: 0.06em;
-  color: var(--ink);
+}
+body.en .hero__lead { font-family: var(--serif); line-height: 1.7; letter-spacing: 0; }
+
+/* 縦書きの一文（装飾） */
+.vert {
+  position: absolute; z-index: 1;
+  top: clamp(4rem, 12vw, 7.5rem); right: clamp(1.25rem, 6vw, 2.5rem);
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+  font-size: 0.9rem; letter-spacing: 0.4em;
+  color: var(--faint);
+  border-right: 1px solid var(--line);
+  padding-right: 1.1rem;
+  max-height: 14rem;
+}
+@media (max-width: 860px) { .vert { display: none; } }
+
+/* ------------------------------------------------------------
+   橋 — 二つの点をつなぐ弧
+   ------------------------------------------------------------ */
+.bridge { margin-top: clamp(2.5rem, 6vw, 3.5rem); max-width: 22rem; }
+.bridge__svg { width: 100%; height: auto; display: block; overflow: visible; }
+.bridge__arc {
+  fill: none; stroke: var(--ai); stroke-width: 1.25; stroke-linecap: round;
+  stroke-dasharray: 260; stroke-dashoffset: 260;
+  animation: draw 1.6s var(--ease) 0.35s forwards;
+}
+.bridge__dot { fill: var(--ai); opacity: 0; animation: pop 0.5s var(--ease) forwards; }
+.bridge__dot--a { animation-delay: 0.3s; }
+.bridge__dot--b { animation-delay: 1.5s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop  { to { opacity: 1; } }
+
+.bridge__ends {
+  display: flex; justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.74rem; letter-spacing: 0.18em; color: var(--faint);
 }
 
-/* ---------- 節 ---------- */
-.sec { padding-block: clamp(3.2rem, 8vw, 5rem); }
+/* ============================================================
+   節
+   ============================================================ */
+.sec { padding-block: clamp(3.4rem, 8vw, 5.2rem); scroll-margin-top: 5rem; }
 .sec--tint { background: var(--tint); }
 
 .sec__h {
@@ -119,15 +238,22 @@ a { color: inherit; }
   margin-bottom: 2.2rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
+  position: relative;
+}
+/* 見出しの下、藍の短い線 */
+.sec__h::after {
+  content: ''; position: absolute; left: 0; bottom: -1px;
+  width: 3.5rem; height: 2px; background: var(--ai);
 }
 .sec__ja {
   font-family: var(--mincho);
   font-size: 1.4rem; letter-spacing: 0.14em;
   font-feature-settings: "palt" 1;
 }
+body.en .sec__ja { font-family: var(--serif); letter-spacing: 0.01em; font-size: 1.5rem; }
 .sec__en {
   font-family: var(--latin);
-  font-size: 0.66rem; letter-spacing: 0.26em;
+  font-size: 0.64rem; letter-spacing: 0.26em;
   text-transform: uppercase; color: var(--faint);
 }
 
@@ -139,35 +265,32 @@ a { color: inherit; }
 /* ---------- 写真つきのご挨拶 ---------- */
 #about .wrap { display: grid; gap: 2rem clamp(1.75rem, 4vw, 2.75rem); }
 @media (min-width: 760px) {
-  #about .wrap {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    align-items: start;
-  }
+  #about .wrap { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
   #about .sec__h { grid-column: 1 / -1; }
 }
 
-.portrait { margin: 0; }
+.portrait { margin: 0; position: relative; }
 .portrait picture { display: block; }
 .portrait img {
-  display: block;
-  width: 100%;
-  max-width: 15rem;
-  height: auto;
+  display: block; width: 100%; max-width: 15rem; height: auto;
   border: 1px solid var(--line);
-  /* 藍を一本だけ、下に */
   border-bottom: 3px solid var(--ai);
   background: var(--tint);
 }
+/* 角の罫 */
+.portrait::before {
+  content: ''; position: absolute; top: -0.5rem; left: -0.5rem;
+  width: 2.5rem; height: 2.5rem;
+  border-top: 1px solid var(--ai); border-left: 1px solid var(--ai);
+  opacity: 0.5;
+}
 .portrait figcaption {
-  margin-top: 0.8rem;
-  max-width: 15rem;
-  text-align: center;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  color: var(--faint);
+  margin-top: 0.8rem; max-width: 15rem; text-align: center;
+  font-size: 0.76rem; letter-spacing: 0.14em; color: var(--faint);
 }
 @media (max-width: 759px) {
   .portrait img, .portrait figcaption { margin-inline: auto; }
+  .portrait::before { display: none; }
 }
 
 /* ---------- 事業内容 ---------- */
@@ -178,10 +301,18 @@ a { color: inherit; }
   position: relative;
   transition: background 0.3s var(--ease);
 }
-.card:hover { background: var(--paper); }
+.card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--ai);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.4s var(--ease);
+}
+.card:hover { background: var(--raise); }
+.card:hover::before { transform: scaleY(1); }
+
 .card__n {
   font-family: var(--latin);
-  font-size: 0.68rem; letter-spacing: 0.2em; color: var(--ai);
+  font-size: 0.66rem; letter-spacing: 0.2em; color: var(--ai);
 }
 .card__h {
   font-family: var(--mincho);
@@ -190,16 +321,22 @@ a { color: inherit; }
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
 }
+body.en .card__h { font-family: var(--serif); letter-spacing: 0; font-size: 1.22rem; }
 .card p { color: var(--sub); font-size: 0.95rem; }
 
 /* ---------- 仕事の進め方 ---------- */
-.values { display: grid; gap: 2rem; }
-.value { padding-left: 1.3rem; border-left: 2px solid var(--ai); }
+.values { display: grid; gap: 1.9rem; }
+.value {
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--line);
+  transition: border-color 0.35s var(--ease);
+}
+.value:hover { border-left-color: var(--ai); }
 .value dt {
   font-family: var(--mincho);
-  font-size: 1.1rem; letter-spacing: 0.1em;
-  margin-bottom: 0.5rem;
+  font-size: 1.1rem; letter-spacing: 0.1em; margin-bottom: 0.45rem;
 }
+body.en .value dt { font-family: var(--serif); letter-spacing: 0; }
 .value dd { color: var(--sub); font-size: 0.95rem; }
 
 /* ---------- プロフィール ---------- */
@@ -208,15 +345,21 @@ a { color: inherit; }
   display: grid; gap: 0.1rem 1.5rem;
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
+  transition: background 0.25s var(--ease);
 }
-@media (min-width: 620px) { .facts > div { grid-template-columns: 8.5rem minmax(0, 1fr); } }
-.facts dt {
-  font-size: 0.85rem; letter-spacing: 0.12em; color: var(--faint);
-}
+@media (min-width: 620px) { .facts > div { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+.facts dt { font-size: 0.84rem; letter-spacing: 0.12em; color: var(--faint); }
 .facts dd { color: var(--sub); font-size: 0.95rem; }
 
 /* ---------- お問い合わせ ---------- */
-.contact { border-top: 1px solid var(--line); }
+.contact { border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+.contact::after {
+  content: ''; position: absolute; bottom: -55%; left: 50%; translate: -50% 0;
+  width: min(40rem, 110vw); aspect-ratio: 1;
+  background: radial-gradient(circle, var(--ai-wash) 0%, transparent 65%);
+  pointer-events: none;
+}
+.contact .wrap { position: relative; z-index: 1; }
 .contact__lead { color: var(--sub); max-width: 38rem; }
 
 .contact__list {
@@ -231,13 +374,13 @@ a { color: inherit; }
   transition: background 0.25s var(--ease);
 }
 @media (min-width: 620px) {
-  .contact__list li { grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; }
+  .contact__list li { grid-template-columns: 9.5rem minmax(0, 1fr); align-items: baseline; }
 }
 .contact__list li:hover { background: var(--tint); }
-.contact__k { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--faint); }
+.contact__k { font-size: 0.79rem; letter-spacing: 0.12em; color: var(--faint); }
 .contact__v {
   font-family: var(--latin);
-  font-size: 1.05rem; letter-spacing: 0.04em;
+  font-size: 1.05rem; letter-spacing: 0.03em;
   color: var(--ai);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -251,6 +394,7 @@ a { color: inherit; }
   font-family: var(--mincho);
   font-size: 1.05rem; letter-spacing: 0.1em; color: var(--ink);
 }
+body.en .contact__close { font-family: var(--serif); letter-spacing: 0; }
 
 /* ---------- 脚部 ---------- */
 .foot {
@@ -258,11 +402,36 @@ a { color: inherit; }
   padding-block: 2rem;
   background: var(--tint);
 }
-.foot p { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--faint); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
+.foot p { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--faint); }
+.foot a { color: var(--faint); text-underline-offset: 3px; }
+.foot a:hover { color: var(--ink); }
+
+/* ============================================================
+   動き
+   ============================================================ */
+.rise { opacity: 0; transform: translateY(14px); }
+.rise.is-in {
+  opacity: 1; transform: none;
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+/* no JS: never leave content hidden */
+.no-js .rise { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { opacity: 1 !important; transform: none !important; }
+  .bridge__arc { animation: none; stroke-dashoffset: 0; }
+  .bridge__dot { animation: none; opacity: 1; }
+  .bar { transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 
 /* ---------- 印刷 ---------- */
 @media print {
-  :root { --paper:#fff; --tint:#fff; --ink:#000; --sub:#333; --faint:#666; --line:#ccc; --ai:#1e3a5f; }
-  .topline { display: none; }
-  .sec { padding-block: 1.5rem; break-inside: avoid; }
+  :root { --paper:#fff; --tint:#fff; --raise:#fff; --ink:#000; --sub:#333; --faint:#666; --line:#ccc; --ai:#1e3a5f; }
+  .topline, .bar, .vert, .bridge { display: none; }
+  .sec { padding-block: 1.4rem; break-inside: avoid; }
+  .rise { opacity: 1 !important; transform: none !important; }
 }

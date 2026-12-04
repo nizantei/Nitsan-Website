@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,23 +8,43 @@
 <meta name="theme-color" content="#fbf9f5">
 <title>ニッサン｜日本とイスラエルをつなぐ貿易エージェント</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ja" href="/">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="alternate" hreflang="x-default" href="/">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <!--
-  Note on the markup below: Japanese paragraphs are written on a single
-  source line on purpose. A newline inside a run of Japanese text renders
-  as a visible space, which breaks the typography.
+  Japanese paragraphs are written on a single source line on purpose.
+  A newline inside a run of Japanese text renders as a visible space.
 -->
 <body>
 
 <div class="topline" aria-hidden="true"></div>
 
-<header class="hero">
+<div class="bar">
+  <a class="bar__name" href="#top">ニッサン</a>
+  <nav class="lang" aria-label="言語 / Language">
+    <a href="/" aria-current="true" lang="ja">日本語</a>
+    <a href="/en/" lang="en">English</a>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <p class="vert" aria-hidden="true">信頼を、少しずつ。</p>
   <div class="wrap">
-    <p class="hero__sub">日本とイスラエルをつなぐ</p>
-    <h1 class="hero__name">ニッサン<span class="hero__latin">Nissan</span></h1>
-    <p class="hero__role">独立貿易エージェント</p>
-    <p class="hero__lead">日本の製品をイスラエルへ。<br>イスラエルの企業を日本へ。<br>両国の間に立ち、お取引のきっかけをおつくりしています。</p>
+    <p class="hero__sub rise">日本とイスラエルをつなぐ</p>
+    <h1 class="hero__name rise" data-d="1">ニッサン<span class="hero__latin">Nissan</span></h1>
+    <p class="hero__role rise" data-d="2">独立貿易エージェント</p>
+    <p class="hero__lead rise" data-d="3">日本の製品をイスラエルへ。<br>イスラエルの企業を日本へ。<br>両国の間に立ち、お取引のきっかけをおつくりしています。</p>
+
+    <div class="bridge rise" data-d="4" aria-hidden="true">
+      <svg class="bridge__svg" viewBox="0 0 240 44" role="presentation">
+        <path class="bridge__arc" d="M6 36 Q120 -6 234 36" />
+        <circle class="bridge__dot bridge__dot--a" cx="6"   cy="36" r="3.5" />
+        <circle class="bridge__dot bridge__dot--b" cx="234" cy="36" r="3.5" />
+      </svg>
+      <p class="bridge__ends"><span>日本</span><span>イスラエル</span></p>
+    </div>
   </div>
 </header>
 
@@ -33,9 +53,9 @@
   <!-- はじめに -->
   <section class="sec" id="about">
     <div class="wrap">
-      <h2 class="sec__h"><span class="sec__ja">はじめに</span><span class="sec__en">Introduction</span></h2>
+      <h2 class="sec__h rise"><span class="sec__ja">はじめに</span><span class="sec__en">Introduction</span></h2>
 
-      <figure class="portrait">
+      <figure class="portrait rise">
         <picture>
           <source type="image/webp"
                   srcset="img/nissan-440.webp 440w, img/nissan-880.webp 880w"
@@ -46,7 +66,7 @@
         <figcaption>ニッサン（Nissan）</figcaption>
       </figure>
 
-      <div class="prose">
+      <div class="prose rise" data-d="1">
         <p>はじめまして。ニッサンと申します。イスラエル出身で、2025年から東京に住んでいます。日本とイスラエルの間に立ち、両国のビジネスをつなぐ仕事をしています。</p>
         <p>正直に申し上げますと、独立したエージェントとしては、まだ歩み始めたばかりです。長い実績をお見せできるわけではありませんし、大きなことを申し上げるつもりもありません。</p>
         <p>その代わりに、お引き受けした一社一社と誠実に向き合うこと、わからないことはわからないと正直にお伝えすること、そして長くお付き合いいただける関係を築くことを、何よりも大切にしています。</p>
@@ -58,9 +78,9 @@
   <!-- 事業内容 -->
   <section class="sec sec--tint" id="services">
     <div class="wrap">
-      <h2 class="sec__h"><span class="sec__ja">事業内容</span><span class="sec__en">Services</span></h2>
+      <h2 class="sec__h rise"><span class="sec__ja">事業内容</span><span class="sec__en">Services</span></h2>
 
-      <ol class="cards">
+      <ol class="cards rise">
         <li class="card">
           <span class="card__n">01</span>
           <h3 class="card__h">日本の製品をイスラエルへ</h3>
@@ -85,18 +105,18 @@
   <!-- 仕事の進め方 -->
   <section class="sec" id="approach">
     <div class="wrap">
-      <h2 class="sec__h"><span class="sec__ja">仕事の進め方</span><span class="sec__en">How I work</span></h2>
+      <h2 class="sec__h rise"><span class="sec__ja">仕事の進め方</span><span class="sec__en">How I work</span></h2>
 
       <dl class="values">
-        <div class="value">
+        <div class="value rise">
           <dt>率直にお伝えします</dt>
           <dd>できること、できないこと、まだわからないことを、最初に正直に申し上げます。確かでないことをお約束することはいたしません。</dd>
         </div>
-        <div class="value">
+        <div class="value rise" data-d="1">
           <dt>一社ずつ、丁寧に</dt>
           <dd>多くの案件を同時に抱えることはいたしません。お引き受けした会社に、きちんと時間を使いたいと考えています。</dd>
         </div>
-        <div class="value">
+        <div class="value rise" data-d="2">
           <dt>長いお付き合いを前提に</dt>
           <dd>一度きりのお取引ではなく、何年も続く関係を築くことを目指しています。そのために、目先の利益よりも信頼を優先します。</dd>
         </div>
@@ -107,9 +127,9 @@
   <!-- プロフィール -->
   <section class="sec sec--tint" id="profile">
     <div class="wrap">
-      <h2 class="sec__h"><span class="sec__ja">プロフィール</span><span class="sec__en">Profile</span></h2>
+      <h2 class="sec__h rise"><span class="sec__ja">プロフィール</span><span class="sec__en">Profile</span></h2>
 
-      <dl class="facts">
+      <dl class="facts rise">
         <div><dt>お名前</dt><dd>ニッサン（Nissan）</dd></div>
         <div><dt>出身</dt><dd>イスラエル</dd></div>
         <div><dt>現在の拠点</dt><dd>東京（2025年〜）</dd></div>
@@ -123,11 +143,11 @@
   <!-- お問い合わせ -->
   <section class="sec contact" id="contact">
     <div class="wrap">
-      <h2 class="sec__h"><span class="sec__ja">お問い合わせ</span><span class="sec__en">Contact</span></h2>
+      <h2 class="sec__h rise"><span class="sec__ja">お問い合わせ</span><span class="sec__en">Contact</span></h2>
 
-      <p class="contact__lead">ご関心をお持ちいただけましたら、どうぞお気軽にご連絡ください。日本語・英語・ヘブライ語、いずれでも承ります。商談に至らない段階のご相談でも構いません。</p>
+      <p class="contact__lead rise">ご関心をお持ちいただけましたら、どうぞお気軽にご連絡ください。日本語・英語・ヘブライ語、いずれでも承ります。商談に至らない段階のご相談でも構いません。</p>
 
-      <ul class="contact__list">
+      <ul class="contact__list rise" data-d="1">
         <li>
           <span class="contact__k">メール</span>
           <a class="contact__v" href="mailto:nizantei@gmail.com">nizantei@gmail.com</a>
@@ -142,7 +162,7 @@
         </li>
       </ul>
 
-      <p class="contact__close">ご連絡をお待ちしております。</p>
+      <p class="contact__close rise" data-d="2">ご連絡をお待ちしております。</p>
     </div>
   </section>
 
@@ -151,8 +171,10 @@
 <footer class="foot">
   <div class="wrap">
     <p>ニッサン｜日本とイスラエルをつなぐ独立貿易エージェント</p>
+    <p><a href="/en/" lang="en">English</a></p>
   </div>
 </footer>
 
+<script src="js/site.js"></script>
 </body>
 </html>
