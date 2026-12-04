@@ -4,6 +4,9 @@ devmaster/
 README.md
 content/
 
+# Source assets. Each site ships its own optimised copies.
+Nitsan photo/
+
 # Each site in this repo deploys as its own Vercel project.
 # Keep them off the coder site's domain.
 japan/

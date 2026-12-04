@@ -136,6 +136,40 @@ a { color: inherit; }
 .prose p { color: var(--sub); }
 .prose p:first-child { color: var(--ink); }
 
+/* ---------- 写真つきのご挨拶 ---------- */
+#about .wrap { display: grid; gap: 2rem clamp(1.75rem, 4vw, 2.75rem); }
+@media (min-width: 760px) {
+  #about .wrap {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+  }
+  #about .sec__h { grid-column: 1 / -1; }
+}
+
+.portrait { margin: 0; }
+.portrait picture { display: block; }
+.portrait img {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  border: 1px solid var(--line);
+  /* 藍を一本だけ、下に */
+  border-bottom: 3px solid var(--ai);
+  background: var(--tint);
+}
+.portrait figcaption {
+  margin-top: 0.8rem;
+  max-width: 15rem;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+@media (max-width: 759px) {
+  .portrait img, .portrait figcaption { margin-inline: auto; }
+}
+
 /* ---------- 事業内容 ---------- */
 .cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .card {
