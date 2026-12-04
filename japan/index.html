@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Japan · Israel</title>
+<style>
+  :root {
+    --paper: #faf8f5;
+    --ink:   #1a1a19;
+    --muted: #6b6762;
+    --line:  #e2ded7;
+    --seal:  #b03a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#14141a; --ink:#e9e7e2; --muted:#9b978f; --line:#2b2b32; --seal:#e0695c; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Japanese text gets a JA-capable stack rather than a bundled webfont */
+  :lang(ja) {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+                 "Noto Sans JP", Meiryo, system-ui, sans-serif;
+    line-height: 1.9;
+  }
+
+  .card { width: 100%; max-width: 30rem; text-align: center; }
+
+  .mark {
+    width: 34px; height: 34px; margin: 0 auto 1.75rem;
+    border: 1.5px solid var(--seal); border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .mark span { width: 9px; height: 9px; border-radius: 50%; background: var(--seal); }
+
+  h1 {
+    margin: 0;
+    font-size: 1.05rem; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .rule { width: 36px; height: 1px; background: var(--line); margin: 1.5rem auto; }
+
+  p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  p + p { margin-top: 0.4rem; }
+
+  .contact {
+    margin-top: 2.25rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+  }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="mark" aria-hidden="true"><span></span></div>
+
+    <h1>Japan&nbsp;·&nbsp;Israel</h1>
+
+    <div class="rule"></div>
+
+    <p>Site in preparation.</p>
+    <p lang="ja">準備中です。</p>
+
+    <p class="contact">
+      <a href="mailto:nizantei@gmail.com">nizantei@gmail.com</a>
+    </p>
+  </main>
+
+</body>
+</html>

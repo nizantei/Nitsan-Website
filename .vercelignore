@@ -2,3 +2,8 @@ devmaster/
 .claude/
 .git/
 README.md
+content/
+
+# Each site in this repo deploys as its own Vercel project.
+# Keep them off the coder site's domain.
+japan/
