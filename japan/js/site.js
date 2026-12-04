@@ -1,5 +1,6 @@
-/* The page is complete without this file: it only reveals sections on
-   scroll and slides the header in once you leave the top. */
+/* The page is complete without this file. The header and the language
+   switcher are visible from the first paint; this only reveals sections
+   on scroll and fades the name into the header once you leave the top. */
 (function () {
   'use strict';
 
@@ -26,15 +27,13 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---- header appears once the hero is behind you ---- */
+  /* ---- header gains its rule + name once the hero is behind you ---- */
   var bar = document.querySelector('.bar');
   var hero = document.querySelector('.hero');
   if (bar && hero && 'IntersectionObserver' in window) {
     var barIO = new IntersectionObserver(function (recs) {
-      bar.classList.toggle('is-on', !recs[0].isIntersecting);
+      bar.classList.toggle('is-scrolled', !recs[0].isIntersecting);
     }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 });
     barIO.observe(hero);
-  } else if (bar) {
-    bar.classList.add('is-on');
   }
 })();
